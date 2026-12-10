@@ -2,7 +2,7 @@
 
 App: Light Show (ai.qompass.lightshow)
 Produced: 2026-10-13 (America/Los_Angeles), on primo.
-Status: staged locally only — nothing uploaded to Play Console, nothing committed to git.
+Status: committed to the repo as the listing set of record (2026-12-10, Owner ruling) — still nothing uploaded to Play Console.
 All screenshots are genuine captures of the game running (Android emulator / desktop Linux build). No mock-ups, no AI-generated screenshots, no composited fakes.
 
 ## Confirmed specifications (primary sources, fetched 2026-10-13)
