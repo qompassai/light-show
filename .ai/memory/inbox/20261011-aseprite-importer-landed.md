@@ -1,3 +1,8 @@
+---
+origin_lane: qompassai
+content_label: sfw
+---
+
 # Aseprite sheet importer landed (2026-10-11)
 
 - scripts/import_sheet.lua + scripts/import_sheet.md restored from the

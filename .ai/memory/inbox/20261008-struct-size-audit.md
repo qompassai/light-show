@@ -1,3 +1,8 @@
+---
+origin_lane: qompassai
+content_label: sfw
+---
+
 # Struct-size audit + size pins (2026-10-08)
 
 Owner adopted the struct-layout discipline from the "Making Rust structs as small as humanly possible" video for the two hot surfaces (Bevy ECS components iterated per frame; board/signal/level records in Vecs) and asked for it applied to light-show. Measured with a temporary `size_of` probe (not shipped).

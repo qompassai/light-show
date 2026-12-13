@@ -1,3 +1,8 @@
+---
+origin_lane: qompassai
+content_label: sfw
+---
+
 # Art trees reorganized to per-girl layout — 2026-10-07 (a4d0d9e + c0fec1e)
 
 Owner ruling: one folder per girl holding all her art. Both art trees moved from class-first to girl-first: `art/<girl>/{expressions,faces,companions}` in `assets/art/` and `game/assets/art/` (528 files inventoried; 518 moved via git mv, filenames unchanged, zero content changes — post-move sha256 multiset identical to the pre-move baseline). The 10 non-girl files stay in place: warehouse_backdrop{,_1.._5}.jpg, hero_header.jpg, companions/app_icon_group.jpg, expressions/KEEPER_CHAIN.md + media-generation-last-upload-handles.json. Rollback tag: pre-art-reorg-20261007 (== 21499dc, pushed).

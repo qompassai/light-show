@@ -1,3 +1,8 @@
+---
+origin_lane: qompassai
+content_label: sfw
+---
+
 # Warehouse feature wired end to end (uncommitted)
 
 Affected paths: game/src/states/warehouse.rs (new), game/src/warehouse/mod.rs

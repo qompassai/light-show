@@ -1,3 +1,8 @@
+---
+origin_lane: qompassai
+content_label: sfw
+---
+
 # Deterministic-motion test pass (Pax, 2026-10-12)
 
 Owner asked for the deterministic-motion technique from the Claude Code

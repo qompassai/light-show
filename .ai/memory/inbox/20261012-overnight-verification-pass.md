@@ -1,3 +1,8 @@
+---
+origin_lane: qompassai
+content_label: sfw
+---
+
 # Overnight verification pass on the primo mirror (2026-10-12)
 
 - Scope: verification only, run in a fresh worktree off the primo mirror

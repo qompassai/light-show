@@ -1,3 +1,8 @@
+---
+origin_lane: qompassai
+content_label: sfw
+---
+
 # 2026-10-11 — sp1 splice tray built (CONTENT-NOTES gap 4 closed)
 
 Branch `pax/splice-tray-20261011`, commit `50b6be5` on top of

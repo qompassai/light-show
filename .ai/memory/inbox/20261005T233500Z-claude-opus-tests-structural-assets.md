@@ -1,3 +1,8 @@
+---
+origin_lane: qompassai
+content_label: sfw
+---
+
 # Integration tests: structural + README/asset images (tests crate)
 
 Agent: claude-opus-5-5 (test-building worker). Date: 2026-10-05.

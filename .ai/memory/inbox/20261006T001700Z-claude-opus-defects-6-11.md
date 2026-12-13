@@ -1,3 +1,8 @@
+---
+origin_lane: qompassai
+content_label: sfw
+---
+
 # Defects 6–11 fix: non-obvious findings (candidate memory)
 
 ## Headless nvim LSP diagnostics are vacuous for Rust on primo
