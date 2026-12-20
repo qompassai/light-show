@@ -85,7 +85,7 @@ load_answer_key() {
     # from the primo sops answer store into the environment only --
     # never printed, never written to disk -- and fail closed if it
     # cannot be loaded.
-    local store="$HOME/workspace/security/answer-store/answers.enc.json"
+    local store="${LIGHT_SHOW_ANSWER_STORE:-$HOME/.work/seats/security/answer-store/answers.enc.json}"
     local age_key="$HOME/.config/sops/age/keys-light-show-answers.txt"
     [[ -f "$store" ]] || die "answer store missing at $store -- cannot inject LIGHT_SHOW_ANSWER_KEY"
     [[ -f "$age_key" ]] || die "answer-store age key missing at $age_key"
