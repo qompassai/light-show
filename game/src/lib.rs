@@ -20,6 +20,8 @@ mod fx;
 pub mod level;
 #[cfg(test)]
 mod playthrough;
+#[cfg(all(feature = "prove", any(debug_assertions, target_os = "android")))]
+pub mod prove;
 #[cfg(debug_assertions)]
 mod rendercheck;
 mod responsive;
@@ -153,6 +155,10 @@ fn build_app(asset_root: std::path::PathBuf) -> App {
     let footage_args = footage::FootageArgs::from_args();
     #[cfg(debug_assertions)]
     let rendercheck_args = rendercheck::RenderCheckArgs::from_args();
+    #[cfg(all(feature = "prove", any(debug_assertions, target_os = "android")))]
+    let prove_args = prove::ProveArgs::from_args();
+    #[cfg(all(feature = "prove", any(debug_assertions, target_os = "android")))]
+    let prove_asset_root = asset_root.clone();
     // `--render-size` (debug render-check harness only) overrides the
     // creation size so rendered-frame checks can run at the dimension
     // matrix; normal runs get the platform-family size.
@@ -233,6 +239,25 @@ fn build_app(asset_root: std::path::PathBuf) -> App {
         .add_plugins(audio::MusicPlugin)
         .add_plugins(audio::SfxPlugin)
         .add_plugins(responsive::ResponsivePlugin);
+    // Schisma proving (feature `prove`, see `prove.rs`): armed only by
+    // the `--prove` flag on desktop or by the Android self-check entry;
+    // unarmed — or under `LIGHTSHOW_PROVE=0` — it installs nothing, so
+    // the plugin set stays the byte-identical one of the rendercheck
+    // contract.
+    #[cfg(all(feature = "prove", any(debug_assertions, target_os = "android")))]
+    {
+        let prove_armed = cfg!(target_os = "android") || prove_args.run;
+        app.add_plugins(prove::ProvePlugin {
+            asset_root: prove_asset_root,
+            data_dir: prove::default_data_dir()
+                .unwrap_or_else(|| std::path::PathBuf::from("light-show-proving")),
+            armed: prove_armed,
+            exit_after_evaluation: prove_args.run,
+        });
+        if prove_args.run && prove::proving_enabled() {
+            prove::add_prove_driver(&mut app);
+        }
+    }
     // Bench driver (synthetic input + frame timing + auto-exit). Not
     // installed for normal runs: zero overhead when the flag is absent.
     #[cfg(debug_assertions)]
