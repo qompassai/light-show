@@ -19,6 +19,10 @@ path = "src/main.rs"
 osp_sim = { path = "../crates/osp_sim", version = "0.1.0" }
 serde = { version = "1", features = ["derive"] }
 serde_json = "1"
+# Only pulled in by the `prove` feature (see below) — the in-situ
+# self-verification instrument. Zero-dependency, std-only; the path
+# resolves to the primo mirror of qompassai/schisma.
+schisma = { path = "../../Qompass/schisma/crate", optional = true }
 hmac = "0.12"
 sha2 = "0.10"
 dirs = "6"
@@ -103,6 +107,12 @@ bevy = { version = "0.19", default-features = false, features = [
 android_logger = { version = "0.14", optional = true }
 
 [features]
+# In-situ self-verification (schisma): compiles `game/src/prove.rs`
+# into debug desktop builds (behind `--prove`) and Android builds
+# (behind the settings/about self-check entry). Retail desktop
+# builds never enable this; `LIGHTSHOW_PROVE=0` disables it at
+# runtime in any build that carries it.
+prove = ["dep:schisma"]
 # Off by default: retail builds (cargo-apk for F-Droid, the Gradle release
 # build type for Play Store) never enable this. Only the Gradle *debug*
 # build type's jniLibs should be built with
@@ -129,6 +139,13 @@ target_sdk_version = 36
 
 [package.metadata.android.application]
 label = "Light Show"
+# NativeActivity-only app: no DEX code of its own (the Kotlin plugin's
+# auto-added kotlin-stdlib is referenced by nothing and R8 shakes it out
+# entirely), so the generated manifest must declare hasCode=false, in
+# lockstep with the two hand-written manifests. Without this, bundletool
+# rejects the minified bundle: "has no dex files but 'hasCode' is not
+# set to false".
+has_code = false
 
 # The activity declaration cargo-apk writes into the generated
 # manifest. It must stay in lockstep with the two hand-written

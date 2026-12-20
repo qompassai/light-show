@@ -1,3 +1,8 @@
+---
+origin_lane: qompassai
+content_label: sfw
+---
+
 # Inbox — integration tests: levels, cheats/dialogue, audio (2026-10-05)
 
 Agent: claude-opus-5-5 (test-building worker). Uncommitted working tree.

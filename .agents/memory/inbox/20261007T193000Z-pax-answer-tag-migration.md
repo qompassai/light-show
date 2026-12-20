@@ -1,3 +1,8 @@
+---
+origin_lane: qompassai
+content_label: sfw
+---
+
 # Answer-tag migration landed (Option B, keyed HMAC tags)
 
 Affected paths: game/src/answer_verify.rs (new), game/build.rs (new),

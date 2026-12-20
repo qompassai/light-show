@@ -1,3 +1,8 @@
+---
+origin_lane: qompassai
+content_label: sfw
+---
+
 # Companion level select (2026-10-08)
 
 Flow change (Owner's directive): picking a companion on the picker now opens a per-companion LEVEL SELECT screen (`GameState::LevelSelect`, `game/src/states/level_select.rs`) listing all ten of her levels in track order; choosing one launches it. Before, a card press set `CurrentLevelIndex` to the track start and entered `Playing` directly — later levels were reachable only via Results → Continue.

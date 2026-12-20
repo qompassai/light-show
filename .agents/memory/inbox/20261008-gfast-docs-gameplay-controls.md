@@ -1,3 +1,8 @@
+---
+origin_lane: qompassai
+content_label: sfw
+---
+
 # gfast.md: gameplay clip + controls section; per-level companion line removed (2026-10-08)
 
 Owner's two asks on docs/levels/gfast.md, landed together:

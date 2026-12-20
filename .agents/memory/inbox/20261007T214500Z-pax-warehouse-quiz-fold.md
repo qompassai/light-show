@@ -1,3 +1,8 @@
+---
+origin_lane: qompassai
+content_label: sfw
+---
+
 # Warehouse quiz folded into the answer-tag scheme
 
 Affected paths: game/src/warehouse/mod.rs, game/src/states/warehouse.rs,
