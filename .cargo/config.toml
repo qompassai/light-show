@@ -1,6 +1,15 @@
 # Fast build config (2026-10-06): sccache for compilation caching,
 # mold for fast linking. Set RUSTC_WRAPPER=sccache in env.
-[build]
+#
+# mold is scoped to the host target only (2026-12-21). It used to sit
+# in [build], which applies to EVERY target -- including Android
+# cdylib links, where the NDK clang resolves -fuse-ld=mold by
+# searching its toolchain dir and PATH for a program named ld.mold,
+# and fails with "invalid linker name in argument '-fuse-ld=mold'"
+# in any shell whose PATH lacks /usr/bin (ld.mold lives only at
+# /usr/bin/ld.mold). Android targets now link with the NDK's bundled
+# lld; host links keep mold exactly as before.
+[target.x86_64-unknown-linux-gnu]
 rustflags = ["-C", "link-arg=-fuse-ld=mold"]
 
 # Android 15+ (API 35+) requires 16 KB ELF page alignment for native
