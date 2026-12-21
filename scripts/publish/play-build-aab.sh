@@ -16,6 +16,22 @@
 
 set -euo pipefail
 
+# PATH hygiene (2026-12-21): non-interactive and brokered shells on
+# primo assemble PATH by hand and may lack /usr/bin -- where ld.mold
+# and other system tools live. Toolchain drivers resolve -fuse-ld=
+# linkers by searching PATH, so a scrubbed PATH used to kill links
+# with the misleading "invalid linker name in argument" error.
+# Guarantee the system dirs are present before anything runs;
+# caller entries are never removed.
+for _sysdir in /usr/bin /bin; do
+    case ":$PATH:" in
+        *":$_sysdir:"*) ;;
+        *) PATH="$_sysdir:$PATH" ;;
+    esac
+done
+unset _sysdir
+export PATH
+
 # --- constants ---------------------------------------------------------------
 readonly REPO_DIR="$(cd "$(dirname "$0")/../.." && pwd)"
 readonly GAME_DIR="$REPO_DIR/game"
